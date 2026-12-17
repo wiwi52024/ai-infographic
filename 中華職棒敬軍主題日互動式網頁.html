@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>中華職棒敬軍主題日之活動體驗與效果評估研究</title>
+<meta name="description" content="國防大學政治作戰學院新聞系碩士班研究計畫互動式網頁：從五項體驗感受出發，評估球團與國軍雙端活動效果。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f4f1e8; --bg2:#ece7d8; --surface:#fffdf7; --surface2:#eef3f1;
+--ink:#163d50; --ink2:#243746; --muted:#5b6d66; --line:#d8ddd2;
+--navy:#163d50; --navy2:#0f2939; --teal:#2f7f78; --teal-soft:#dcefed;
+--military:#4a5d3a; --military2:#6b7f52; --amber:#e8a64b; --amber-ink:#8a5a12;
+--orange:#d96f32; --chip:#e7ecdf; --shadow:0 18px 44px rgba(22,61,80,.14);
+--radius:20px;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#0e1b24; --bg2:#122530; --surface:#162b38; --surface2:#1a3342;
+--ink:#eef4ef; --ink2:#dce8e4; --muted:#a9bcb5; --line:#2b4656;
+--navy:#0b1e2b; --navy2:#081722; --teal:#64b1b2; --teal-soft:#1d3d44;
+--military:#9db37f; --military2:#7d9661; --amber:#e8a64b; --amber-ink:#f2c078;
+--chip:#243a2e; --shadow:0 18px 44px rgba(0,0,0,.35);
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+/* progress + nav */
+#progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;background:linear-gradient(90deg,var(--teal),var(--amber),var(--orange));z-index:60}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;min-height:60px}
+.brand{font-weight:900;letter-spacing:.04em;white-space:nowrap;font-size:.95rem}
+.brand span{color:var(--orange)}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{text-decoration:none;font-size:.88rem;font-weight:700;color:var(--muted);padding:10px 11px;border-radius:999px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+nav.main a:hover,nav.main a.active{background:var(--navy);color:#fff}
+@media(max-width:760px){.brand{display:none} nav.main{margin-left:0;justify-content:flex-start;padding:6px 0} nav.main a{font-size:.82rem;padding:8px 9px;min-height:38px} .topbar-in{min-height:0}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#f5f1e6}
+.hero::before{content:"";position:absolute;inset:0;background:
+radial-gradient(560px 300px at 88% -10%,rgba(232,166,75,.32),transparent 60%),
+radial-gradient(700px 420px at -10% 110%,rgba(77,166,160,.35),transparent 60%)}
+.camo{position:absolute;inset:0;opacity:.16;pointer-events:none}
+.field-arc{position:absolute;right:-180px;bottom:-320px;width:640px;height:640px;border:2px solid rgba(255,255,255,.18);border-radius:50%;pointer-events:none}
+.field-arc::before,.field-arc::after{content:"";position:absolute;inset:70px;border:1px dashed rgba(255,255,255,.16);border-radius:50%}
+.field-arc::after{inset:150px}
+.hero-in{position:relative;padding:64px 20px 54px;display:grid;grid-template-columns:1.35fr.65fr;gap:36px;align-items:center}
+@media(max-width:880px){.hero-in{grid-template-columns:1fr;padding:42px 20px 40px}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;letter-spacing:.08em}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(2rem,5.2vw,3.55rem);line-height:1.22;margin:20px 0 14px;font-weight:900}
+h1 em{font-style:normal;color:var(--amber)}
+.en{color:#bcd0d8;font-size:.98rem;line-height:1.6;max-width:38em}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22);font-size:.95rem}
+.meta b{color:var(--amber)}
+.core-q{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:24px}
+.core-q h2{font-size:1rem;margin:0 0 10px;letter-spacing:.12em;color:var(--amber)}
+.core-q p{margin:0 0 12px;font-size:1.08rem;font-weight:700;line-height:1.7}
+.core-q.not{font-weight:500;color:#cfe0e2;font-size:.96rem}
+.core-q.not strong{color:#fff}
+.ball{width:92px;height:92px;margin-bottom:16px}
+/* key numbers */
+.numbers{background:var(--surface);border-bottom:1px solid var(--line)}
+.numbers-grid{display:grid;grid-template-columns:repeat(6,1fr)}
+.num{padding:22px 14px;text-align:center;border-left:1px solid var(--line)}
+.num:first-child{border-left:0}
+.num b{display:block;font-size:2rem;line-height:1.1;color:var(--navy);font-family:"Noto Serif TC",serif}
+@media(prefers-color-scheme:dark){.num b{color:var(--amber)}}
+.num span{font-size:.85rem;color:var(--muted);font-weight:700}
+@media(max-width:820px){.numbers-grid{grid-template-columns:repeat(3,1fr)}.num:nth-child(4){border-left:0}.num{border-top:1px solid var(--line)}.num:nth-child(-n+3){border-top:0}}
+/* sections */
+section{padding:68px 0 8px;scroll-margin-top:110px}
+.sec-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.sec-no{font-family:"Noto Serif TC",serif;font-size:2.6rem;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--teal);flex:none}
+.sec-head h2{margin:0;font-size:clamp(1.5rem,3.4vw,2.15rem);line-height:1.35;font-family:"Noto Serif TC",serif}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:46em}
+.src{font-size:.8rem;font-weight:700;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 18%,transparent);border-radius:999px;padding:3px 10px;white-space:nowrap;margin-top:8px}
+@media(max-width:640px){.sec-head{flex-wrap:wrap} section{padding-top:48px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 6px 22px rgba(22,61,80,.05)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:880px){.grid2,.grid3{grid-template-columns:1fr}}
+h3{margin:0 0 10px;font-size:1.12rem}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+ul.tight{margin:0;padding-left:1.25em}
+ul.tight li{margin:6px 0}
+.tag{display:inline-block;font-size:.8rem;font-weight:900;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--military)}
+@media(prefers-color-scheme:dark){.tag{color:var(--military)}}
+.tag.amber{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber-ink)}
+.tag.teal{background:var(--teal-soft);color:var(--teal)}
+/* summary strip */
+.summary-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin-top:8px}
+.flow-step{position:relative;background:var(--surface);border:1px solid var(--line);padding:20px 18px}
+.flow-step:first-child{border-radius:var(--radius) 0 0 var(--radius)}
+.flow-step:last-child{border-radius:0 var(--radius) var(--radius) 0;background:var(--navy);color:#f5f1e6;border-color:var(--navy)}
+.flow-step b{display:block;font-size:1.02rem;margin-bottom:6px}
+.flow-step p{font-size:.9rem;color:var(--muted);margin:0}
+.flow-step:last-child p{color:#c4d6da}
+.flow-step::after{content:"›";position:absolute;right:-11px;top:50%;transform:translateY(-50%);z-index:2;width:22px;height:22px;border-radius:50%;background:var(--amber);color:#3a2703;font-weight:900;display:grid;place-items:center;line-height:1}
+.flow-step:last-child::after{display:none}
+@media(max-width:880px){.summary-flow{grid-template-columns:1fr}.flow-step{border-radius:0!important}.flow-step:first-child{border-radius:var(--radius) var(--radius) 0 0!important}.flow-step:last-child{border-radius:0 0 var(--radius) var(--radius)!important}.flow-step::after{right:50%;top:auto;bottom:-11px;transform:translateX(50%) rotate(90deg)}}
+/* contents */
+.contents{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:880px){.contents{grid-template-columns:repeat(2,1fr)}}
+.contents a{text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:block;min-height:44px;transition:transform.15s,border-color.15s}
+.contents a:hover{transform:translateY(-3px);border-color:var(--teal)}
+.contents b{font-family:"Noto Serif TC",serif;color:var(--orange);font-size:1.3rem;display:block}
+.contents span{font-weight:800}
+/* procedure */
+.proc{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.proc div{flex:1 1 150px;background:var(--surface2);border-radius:14px;padding:14px 16px}
+.proc b{display:block}
+.proc span{color:var(--muted);font-size:.9rem}
+.proc.total{background:var(--navy);color:#fff}
+.proc.total span{color:#c4d6da}
+/* timeline */
+.tl-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pill{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 20px;font-weight:900}
+.pill[aria-pressed="true"],.pill[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tl-panel{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center}
+.tl-year{font-family:"Noto Serif TC",serif;font-size:3.2rem;font-weight:900;color:var(--orange);line-height:1}
+@media(max-width:640px){.tl-panel{grid-template-columns:1fr;gap:10px}}
+.tl-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--military2),var(--amber));margin:22px 0 4px;position:relative}
+.tl-dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--surface);border:4px solid var(--orange);transform:translate(-50%,-50%);transition:left.35s}
+/* purpose / rq */
+.purpose.no{font-family:"Noto Serif TC",serif;font-size:2rem;font-weight:900;color:var(--teal)}
+.rq-list{display:grid;gap:12px}
+.rq{display:grid;grid-template-columns:74px 1fr;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.rq b{font-family:"Noto Serif TC",serif;font-size:1.25rem;color:#fff;background:var(--military);border-radius:12px;text-align:center;padding:10px 0}
+.rq p{margin:0;font-weight:700;font-size:1.02rem}
+@media(max-width:560px){.rq{grid-template-columns:58px 1fr;padding:14px}}
+/* teams */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.filters.hint{color:var(--muted);font-size:.9rem;margin-left:auto}
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.teams{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.teams{grid-template-columns:1fr}}
+.team{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;color:var(--ink);width:100%;transition:border-color.15s,transform.15s}
+.team:hover{transform:translateY(-3px);border-color:var(--teal)}
+.team[aria-pressed="true"]{border-color:var(--orange);box-shadow:var(--shadow)}
+.team h3{font-size:1.2rem;margin:10px 0 2px}
+.team.theme{font-weight:900;color:var(--orange)}
+.team.years{color:var(--muted);font-size:.9rem;font-weight:700}
+.team ul{margin:12px 0 0;padding-left:1.2em;font-size:.94rem;color:var(--ink2)}
+.team-detail{margin-top:18px;background:var(--navy);color:#eef4ef;border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:1fr 1.4fr;gap:24px}
+.team-detail h3{font-size:1.4rem;font-family:"Noto Serif TC",serif}
+.team-detail p{color:#c9dade}
+@media(max-width:760px){.team-detail{grid-template-columns:1fr}}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0}
+.tab{border:1.5px solid var(--line);border-bottom:0;background:var(--surface2);color:var(--muted);border-radius:14px 14px 0 0;padding:11px 18px;font-weight:900}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:inset 0 4px 0 var(--amber)}
+.tab-panel{background:var(--surface);border:1px solid var(--line);border-radius:0 var(--radius) var(--radius) var(--radius);padding:28px}
+.tab-panel.big-en{font-family:"Noto Serif TC",serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;color:var(--teal);line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:var(--chip);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
+/* value vs sat */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+.vs-mid{display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;color:var(--orange);font-size:1.4rem}
+.vs.q{font-family:"Noto Serif TC",serif;font-size:1.7rem;font-weight:900;margin:6px 0}
+.example{margin-top:18px;background:color-mix(in srgb,var(--amber) 14%,var(--surface));border:1px dashed var(--amber);border-radius:16px;padding:20px 22px}
+@media(max-width:760px){.vs{grid-template-columns:1fr}.vs-mid{padding:2px}}
+/* framework */
+.framework{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;justify-content:center}
+.node{flex:1 1 150px;max-width:210px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;color:var(--ink);font-weight:900;line-height:1.5}
+.node small{display:block;font-weight:700;color:var(--muted);font-size:.82rem;margin-top:6px}
+.node[aria-pressed="true"]{border-color:var(--orange);background:color-mix(in srgb,var(--amber) 13%,var(--surface));box-shadow:var(--shadow)}
+.arrow{align-self:center;font-size:1.4rem;font-weight:900;color:var(--teal)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.split{grid-template-columns:1fr}.node{max-width:none}}
+.split.node{max-width:none;width:100%}
+.node.team-end{border-color:var(--teal)}.node.mil-end{border-color:var(--military2)}
+.fw-detail{margin-top:18px}
+.controls-note{margin-top:14px;text-align:center;color:var(--muted);font-size:.94rem}
+.controls-note b{color:var(--ink)}
+/* accordion */
+.acc{display:grid;gap:12px}
+.acc-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.acc-btn{width:100%;display:flex;gap:16px;align-items:center;text-align:left;background:none;border:0;padding:18px 20px;color:var(--ink);font-weight:800;font-size:1.02rem}
+.acc-btn.h{font-family:"Noto Serif TC",serif;color:#fff;background:var(--orange);border-radius:10px;padding:6px 12px;flex:none}
+.acc-btn.chev{margin-left:auto;color:var(--muted);font-size:1.2rem;flex:none}
+.acc-body{padding:0 20px 20px 20px;color:var(--muted);display:none}
+.acc-item.open.acc-body{display:block}
+/* method stats */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stat-grid{grid-template-columns:1fr}}
+.stat b{font-family:"Noto Serif TC",serif;font-size:2.1rem;color:var(--orange);display:block;line-height:1.15}
+/* stepper */
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.step-btn{flex:1 1 130px;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;color:var(--muted);font-weight:900;text-align:left}
+.step-btn b{display:block;font-family:"Noto Serif TC",serif;font-size:1.2rem;color:var(--teal)}
+.step-btn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.step-btn[aria-pressed="true"] b{color:var(--amber)}
+.step-nav{display:flex;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:11px 24px;font-weight:900;background:var(--navy);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* scale browser */
+.scale-layout{display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.scale-layout{grid-template-columns:1fr}}
+.scale-menu{display:grid;gap:8px}
+.scale-menu button{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 16px;color:var(--ink);font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.scale-menu button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scale-menu.cnt{font-size:.82rem;background:var(--amber);color:#3a2703;border-radius:999px;padding:2px 10px;font-weight:900;flex:none}
+.scale-items{margin:0;padding:0;list-style:none;counter-reset:it}
+.scale-items li{counter-increment:it;padding:13px 0 13px 46px;position:relative;border-bottom:1px solid var(--line)}
+.scale-items li:last-child{border-bottom:0}
+.scale-items li::before{content:counter(it);position:absolute;left:0;top:11px;width:32px;height:32px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:900;display:grid;place-items:center}
+.likert{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.likert span{flex:1 1 90px;text-align:center;font-size:.85rem;font-weight:700;background:var(--surface2);border-radius:10px;padding:9px 4px}
+/* analysis */
+.analysis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.analysis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.analysis{grid-template-columns:1fr}}
+.analysis.card{position:relative;padding-top:34px}
+.analysis.n{position:absolute;top:-14px;left:20px;background:var(--military);color:#fff;font-family:"Noto Serif TC",serif;font-weight:900;border-radius:999px;padding:4px 16px}
+/* closing */
+.closing{margin:76px 0 0;background:var(--navy2);color:#f5f1e6;position:relative;overflow:hidden}
+.closing-in{position:relative;padding:72px 20px 64px;text-align:center}
+.closing h2{font-family:"Noto Serif TC",serif;font-size:clamp(1.7rem,4.5vw,2.7rem);margin:0 0 10px}
+.closing.ty{letter-spacing:.35em;color:var(--amber);font-weight:900}
+.closing p{color:#bcd0d8}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+/* Content visible by default; no scroll-triggered hiding. */
+.reveal{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="topbar">
+<div class="wrap topbar-in">
+<div class="brand">敬軍主題日 <span>研究計畫</span></div>
+<nav class="main" aria-label="章節導覽">
+<a href="#summary">一頁看懂</a><a href="#background">背景</a><a href="#purpose">動機目的</a>
+<a href="#teams">六隊比較</a><a href="#theory">理論架構</a><a href="#hypotheses">假設</a>
+<a href="#method">方法問卷</a><a href="#contribution">預期貢獻</a>
+</nav>
+</div>
+</header>
+
+<div class="hero">
+<svg class="camo" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#6b7f52" d="M80 60c90-50 180 20 150 80S90 220 40 170 20 90 80 60Z"/>
+<path fill="#4a5d3a" d="M980 30c110-30 210 40 180 110s-150 90-200 30-60-120 20-140Z"/>
+<path fill="#2f7f78" d="M520 400c100-60 230 0 200 70s-180 80-230 20-40-70 30-90Z"/>
+<path fill="#e8a64b" d="M1080 360c70-30 140 10 120 60s-110 60-140 10-30-55 20-70Z"/>
+</svg>
+<div class="field-arc" aria-hidden="true"></div>
+<div class="wrap hero-in">
+<div>
+<span class="eyebrow"><i></i>國防大學政治作戰學院新聞系碩士班</span>
+<h1>中華職棒<em>敬軍主題日</em>之活動體驗與效果評估研究</h1>
+<p class="en">Evaluating Event Experiences and Outcomes of Military Appreciation Theme Days in the Chinese Professional Baseball League</p>
+<div class="meta">
+<span>研究生｜<b>杜芳玟</b></span>
+<span>指導教授｜<b>孫復威</b> 副教授</span>
+<span>中華民國 <b>115 年 11 月 20 日</b></span>
+</div>
+</div>
+<aside class="core-q" aria-label="核心提問">
+<svg class="ball" viewBox="0 0 100 100" aria-hidden="true">
+<circle cx="50" cy="50" r="46" fill="#fffdf7"/>
+<path d="M22 12 Q48 50 22 88" fill="none" stroke="#d96f32" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M78 12 Q52 50 78 88" fill="none" stroke="#d96f32" stroke-width="3" stroke-dasharray="6 5"/>
+</svg>
+<h2>核心提問</h2>
+<p>國軍與中華職棒球團合作辦理敬軍活動時，現場觀眾獲得哪些體驗？這些體驗，又對球團與國軍兩個合作單位帶來什麼活動後效果？</p>
+<p class="not">不是只問「活動有沒有辦好」，而是問<strong>「觀眾感受如何？對誰產生什麼效果？」</strong></p>
+</aside>
+</div>
+</div>
+
+<div class="numbers" aria-label="關鍵數字">
+<div class="wrap numbers-grid">
+<div class="num"><b>6</b><span>支球團</span></div>
+<div class="num"><b>3</b><span>年（2024–2026）</span></div>
+<div class="num"><b>5</b><span>項體驗構面</span></div>
+<div class="num"><b>20</b><span>題體驗量表</span></div>
+<div class="num"><b>360</b><span>份預計有效問卷</span></div>
+<div class="num"><b>雙端</b><span>球團 × 國軍效果</span></div>
+</div>
+</div>
+
+<main class="wrap">
+
+<!-- 一頁看懂 -->
+<section id="summary">
+<div class="sec-head reveal"><div class="sec-no">◎</div>
+<div><h2>一頁看懂這項研究</h2><p>同一場敬軍活動，同時評估「球團」與「國軍」——從觀眾的五項體驗感受出發，連結體驗價值與滿意度，再分別衡量雙端活動效果。</p></div>
+</div>
+<div class="summary-flow reveal" aria-label="研究邏輯流程">
+<div class="flow-step"><b>六隊活動安排</b><p>正式主題日、賽前儀式與贈票並存，包裝與互動程度不同</p></div>
+<div class="flow-step"><b>五項體驗</b><p>感官、情感、思考、行動、關聯</p></div>
+<div class="flow-step"><b>體驗價值</b><p>觀眾覺得這場活動「值不值得」</p></div>
+<div class="flow-step"><b>活動滿意度</b><p>觀眾對整體經驗「滿不滿意」</p></div>
+<div class="flow-step"><b>雙端效果</b><p>球團端好感與意願 × 國軍端評價與支持</p></div>
+</div>
+
+<h3 style="margin:36px 0 14px">章節導覽</h3>
+<div class="contents reveal">
+<a href="#background"><b>01</b><span>研究背景</span></a>
+<a href="#purpose"><b>02</b><span>研究動機與目的</span></a>
+<a href="#questions"><b>03</b><span>研究問題</span></a>
+<a href="#teams"><b>04</b><span>敬軍活動比較</span></a>
+<a href="#theory"><b>05</b><span>研究理論與架構</span></a>
+<a href="#hypotheses"><b>06</b><span>研究假設</span></a>
+<a href="#method"><b>07</b><span>研究方法與問卷</span></a>
+<a href="#contribution"><b>08</b><span>預期貢獻</span></a>
+</div>
+
+<h3 style="margin:36px 0 14px">口試程序 <span class="muted" style="font-size:.9rem;font-weight:500">國防大學政治作戰學院新聞系碩士班</span></h3>
+<div class="proc reveal">
+<div><b>一、主持人致詞</b><span>5 分鐘</span></div>
+<div><b>二、口試提報</b><span>15 分鐘（本次報告）</span></div>
+<div><b>三、指導講評</b><span>30 分鐘</span></div>
+<div><b>四、委員討論</b><span>10 分鐘</span></div>
+<div><b>五、散會</b><span>—</span></div>
+<div class="total"><b>合計</b><span>60 分鐘</span></div>
+</div>
+</section>
+
+<!-- 01 背景 -->
+<section id="background">
+<div class="sec-head reveal"><div class="sec-no">01</div>
+<div><h2>研究背景｜從棒球主場經營到敬軍主題日</h2><p>棒球賽事不只是比賽——球團透過「主題日」創造更多進場理由。點選年份，看敬軍主題日的形成脈絡。</p></div>
+<span class="src">論文第 6–10 頁</span>
+</div>
+<div class="card reveal">
+<div class="tl-btns" role="group" aria-label="選擇年份" id="tlBtns"></div>
+<div class="tl-track" aria-hidden="true"><div class="tl-dot" id="tlDot"></div></div>
+<div class="tl-panel" style="margin-top:22px">
+<div class="tl-year" id="tlYear">1990</div>
+<div><h3 id="tlTitle"></h3><p id="tlBody" class="muted" style="margin:0"></p></div>
+</div>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="card reveal"><span class="tag teal">職棒主場行銷</span>
+<h3 style="margin-top:12px">把例行賽包裝成特色活動</h3>
+<p class="muted">六支球隊同日多地開打，球團除了經營比賽本身，也以女孩日、動漫聯名、音樂主題日等不同主題吸引觀眾進場。</p></div>
+<div class="card reveal"><span class="tag">國軍 × 棒球</span>
+<h3 style="margin-top:12px">從直接參與到儀式合作</h3>
+<p class="muted">國軍早期曾有陸光、海光等棒球隊直接參與棒球運動；後來逐漸轉變為透過賽事儀式與活動合作參與。敬軍主題日結合了這兩個背景。</p></div>
+</div>
+</section>
+
+<!-- 02 動機目的 -->
+<section id="purpose">
+<div class="sec-head reveal"><div class="sec-no">02</div>
+<div><h2>研究動機與目的</h2><p>既有研究多從球團經營或球迷消費角度出發；敬軍主題日的特殊之處，是國軍同時也是重要的合作單位。</p></div>
+<span class="src">論文第 11–19 頁</span>
+</div>
+<div class="grid3 reveal">
+<div class="card"><span class="tag teal">既有研究視角</span>
+<ul class="tight" style="margin-top:14px"><li>主場行銷</li><li>球迷忠誠度</li><li>滿意度</li><li>消費與再購意願</li></ul></div>
+<div class="card"><span class="tag amber">尚待補足</span>
+<ul class="tight" style="margin-top:14px"><li>敬軍主題日專屬情境</li><li>六隊活動形式差異</li><li>國軍作為合作方之評價</li></ul></div>
+<div class="card"><span class="tag">本研究切入</span>
+<ul class="tight" style="margin-top:14px"><li>從五項體驗感受出發</li><li>連結體驗價值與滿意度</li><li>分別衡量雙端活動效果</li></ul></div>
+</div>
+<p class="muted" style="font-size:.88rem;margin-top:10px">文獻依據：呂惠富（2011）、林秋茹（2017）、陳彥廷（2024）等。</p>
+
+<h3 style="margin:34px 0 16px;font-size:1.3rem">研究目的｜三個研究方向</h3>
+<div class="grid3 reveal">
+<div class="card purpose"><div class="no">01</div><h3>比較活動差異</h3>
+<p class="muted">比較不同球團敬軍活動安排下，觀眾在感官、情感、思考、行動與關聯五項體驗上的差異。</p></div>
+<div class="card purpose"><div class="no">02</div><h3>檢驗體驗形成機制</h3>
+<p class="muted">探討五項體驗行銷構面對整體體驗價值的影響，以及體驗價值與活動滿意度之關係。</p></div>
+<div class="card purpose"><div class="no">03</div><h3>評估雙端活動效果</h3>
+<p class="muted">分別評估球團端的活動好感、再參與／推薦、購買意願，以及國軍端的合作評價與支持意願。</p></div>
+</div>
+</section>
+
+<!-- 03 研究問題 -->
+<section id="questions">
+<div class="sec-head reveal"><div class="sec-no">03</div>
+<div><h2>研究問題｜五個核心提問</h2><p>依研究架構可分成三個階段：比較體驗差異 → 體驗到價值再到滿意度的形成過程 → 分別了解雙端評價及其與滿意度的關係。</p></div>
+<span class="src">論文第 18–19 頁</span>
+</div>
+<div class="rq-list reveal">
+<div class="rq"><b>RQ1</b><p>不同球團的敬軍活動安排，五項體驗感受是否不同？</p></div>
+<div class="rq"><b>RQ2</b><p>五項體驗如何影響整體價值？價值如何連結滿意度？</p></div>
+<div class="rq"><b>RQ3</b><p>觀眾對球團端活動效果的評價為何？</p></div>
+<div class="rq"><b>RQ4</b><p>觀眾對國軍端活動效果的評價為何？</p></div>
+<div class="rq"><b>RQ5</b><p>活動滿意度與球團、國軍兩端效果有何關係？</p></div>
+</div>
+</section>
+
+<!-- 04 六隊比較 -->
+<section id="teams">
+<div class="sec-head reveal"><div class="sec-no">04</div>
+<div><h2>近三年六隊敬軍活動比較｜2024–2026</h2><p>正式主題日與非主題日合作並存，活動包裝、展演及互動程度不同。用篩選器比較兩種形式，點選任一球團看詳細說明。</p></div>
+<span class="src">論文表 2-1（第 27 頁）</span>
+</div>
+<div class="filters reveal" role="group" aria-label="依活動形式篩選">
+<button class="pill" data-filter="all" aria-pressed="true">全部六隊</button>
+<button class="pill" data-filter="formal" aria-pressed="false">正式主題日（2 隊）</button>
+<button class="pill" data-filter="ceremony" aria-pressed="false">非主題日合作（4 隊）</button>
+<span class="hint" id="teamCount" aria-live="polite"></span>
+</div>
+<div class="teams reveal" id="teamGrid"></div>
+<div class="team-detail reveal" id="teamDetail" aria-live="polite"></div>
+<div class="example reveal">
+<strong>為什麼形式差異重要？</strong>
+<p style="margin:6px 0 0" class="muted">只透過贈票進場，觀眾可能感受到的是受到禮遇；完整主題日除了賽前儀式，還有視覺、表演及互動等不同刺激。本研究要比較：這些安排上的差異，是否也反映在觀眾的體驗感受上。</p>
+</div>
+</section>
+
+<!-- 05 理論與架構 -->
+<section id="theory">
+<div class="sec-head reveal"><div class="sec-no">05</div>
+<div><h2>研究理論與架構</h2><p>觀眾參與敬軍活動的感受不只有滿意或不滿意，而是包含好幾種不同層次——以 Schmitt（1999）策略體驗模組分開測量。</p></div>
+<span class="src">論文第 28–45 頁</span>
+</div>
+
+<div class="tabs reveal" role="tablist" aria-label="策略體驗模組五構面" id="semTabs"></div>
+<div class="tab-panel reveal" id="semPanel" role="tabpanel" tabindex="0"></div>
+
+<h3 style="margin:38px 0 16px;font-size:1.3rem">體驗價值 vs. 活動滿意度</h3>
+<div class="vs reveal">
+<div class="card"><span class="tag teal">體驗價值</span><div class="q">「值不值得」</div>
+<p class="muted">消費者如何評估活動經驗——不是單純衡量對活動的喜愛程度，而是對整體參與經驗形成的綜合評價。</p>
+<p style="font-size:.88rem" class="muted">Holbrook &amp; Hirschman（1982）、Mathwick 等人（2001）</p></div>
+<div class="vs-mid" aria-hidden="true">≠</div>
+<div class="card"><span class="tag amber">活動滿意度</span><div class="q">「滿不滿意」</div>
+<p class="muted">消費者在參與活動後，對整體活動經驗形成的評價；當活動值得參加、安排良好、CP 值高，會進一步影響整體滿意度。</p>
+<p style="font-size:.88rem" class="muted">Oliver（1980）</p></div>
+</div>
+<div class="example reveal"><strong>舉例：</strong>一場活動安排了戰機飛越，觀眾可能認為這是難得的體驗、覺得很值得；但如果當天流程不順暢，他對整體安排的滿意度就不一定高。因此兩者分開測量，檢驗體驗價值是否正向影響滿意度。</div>
+
+<h3 style="margin:38px 0 8px;font-size:1.3rem">研究架構｜由體驗形成雙端活動效果</h3>
+<p class="muted" style="margin-bottom:18px">點選任一節點查看說明（圖 3-1，論文第 59 頁）。</p>
+<div class="framework reveal" id="fwMain"></div>
+<div class="split reveal" id="fwSplit"></div>
+<div class="card fw-detail reveal" id="fwDetail" aria-live="polite"></div>
+<p class="controls-note reveal">控制變項：<b>主辦球隊認同程度</b>、<b>原先對國軍的態度</b>——避免受訪者原本就喜歡球隊或國軍，而影響對活動的評價。</p>
+</section>
+
+<!-- 06 假設 -->
+<section id="hypotheses">
+<div class="sec-head reveal"><div class="sec-no">06</div>
+<div><h2>研究假設｜五項假設與檢驗重點</h2><p>點選展開每一項假設的檢驗方式與依據。</p></div>
+</div>
+<div class="acc reveal" id="acc"></div>
+</section>
+
+<!-- 07 方法與問卷 -->
+<section id="method">
+<div class="sec-head reveal"><div class="sec-no">07</div>
+<div><h2>研究方法與問卷</h2><p>研究對象為 2024–2026 年間實際進場參與中職敬軍主題日或相關活動的觀眾——不只一般球迷，也包含透過敬軍贈票進場的國軍官兵。</p></div>
+<span class="src">論文第 61–81 頁</span>
+</div>
+
+<div class="stat-grid reveal">
+<div class="card stat"><b>360 份</b><h3>預計有效問卷</h3><p class="muted">回收過程持續檢視六隊樣本分布，避免某支球隊樣本過少。</p></div>
+<div class="card stat"><b>立意＋滾雪球</b><h3>抽樣方式</h3><p class="muted">線上結構式問卷，自願參加。</p></div>
+<div class="card stat"><b>4 管道</b><h3>招募來源</h3><p class="muted">球場現場、Facebook、Line、Threads 等。</p></div>
+<div class="card stat"><b>10 名</b><h3>星巴克禮券抽獎</h3><p class="muted">聯絡資料與問卷分開保存。</p></div>
+</div>
+
+<h3 style="margin:38px 0 8px;font-size:1.3rem">問卷篩選｜條件式跳題與單一評價場次</h3>
+<p class="muted" style="margin-bottom:18px">3 個年度 × 6 支球團 ＝ 18 種理論組合，但僅呈現實際經確認的活動選項。逐步點選看流程（表 3-2，論文第 64–68 頁）。</p>
+<div class="steps reveal" id="stepBtns" role="group" aria-label="問卷篩選步驟"></div>
+<div class="card reveal" id="stepPanel" aria-live="polite"></div>
+<div class="step-nav reveal">
+<button class="btn ghost" id="stepPrev">← 上一步</button>
+<button class="btn" id="stepNext">下一步 →</button>
+</div>
+<p class="muted" style="margin-top:14px">後續所有量表，均以受訪者選定的「同一場敬軍活動」為評價基礎；並記錄購票方式（自行購票／軍人優惠票／贈票）與進場原因（支持球隊／主題吸引／單位安排）。</p>
+
+<h3 style="margin:38px 0 8px;font-size:1.3rem">量表設計總覽｜量表瀏覽器</h3>
+<p class="muted" style="margin-bottom:18px">依構面切換，查看題數與代表題目。體驗行銷五構面各 4 題、共 20 題，採李克特五點量表（表 3-3 至表 3-8，論文第 69–78 頁）。</p>
+<div class="scale-layout reveal">
+<div class="scale-menu" id="scaleMenu" role="group" aria-label="選擇量表構面"></div>
+<div class="card" id="scalePanel" aria-live="polite"></div>
+</div>
+
+<div class="grid2" style="margin-top:34px">
+<div class="card reveal"><h3>問卷前測與資料品質控管</h3>
+<ul class="tight muted">
+<li><strong>前測：</strong>找符合研究資格的實際參與觀眾（一般球迷與國軍官兵都要能理解題目）</li>
+<li><strong>題項品質檢查：</strong>語意是否清楚、選項是否完整、填答時間</li>
+<li><strong>問卷系統測試：</strong>年度／球團／活動條件式跳題是否正常</li>
+<li><strong>修訂問卷：</strong>依預試回饋修訂題項與流程</li>
+</ul>
+<p class="muted" style="font-size:.88rem;margin-top:10px">論文第 78–79 頁</p></div>
+<div class="card reveal"><h3>測量的不是「有沒有安排」</h3>
+<p class="muted">量表測量的是觀眾是否真的感受到具有辨識度的敬軍氛圍。同樣一場表演，有人只是覺得精彩，有人卻產生情緒上的共鳴——這兩種感受並不相同，因此五項體驗分開測量，才能了解哪一種感受對整體體驗價值比較有影響。</p></div>
+</div>
+
+<h3 style="margin:38px 0 22px;font-size:1.3rem">資料分析｜從描述統計到假設驗證</h3>
+<div class="analysis reveal">
+<div class="card"><span class="n">01</span><h3>資料清理與描述統計</h3><p class="muted">以 SPSS 了解受訪者背景、參與年度、球團分布，以及各構面平均數、標準差。</p></div>
+<div class="card"><span class="n">02</span><h3>信度分析</h3><p class="muted">Cronbach’s α ≥.70 作為參考，確認各構面題目的內部一致性。</p></div>
+<div class="card"><span class="n">03</span><h3>單因子變異數分析</h3><p class="muted">ANOVA 依主辦球團分組，比較五構面差異（H1），並做適當的事後比較。</p></div>
+<div class="card"><span class="n">04</span><h3>結構方程模型（SEM）</h3><p class="muted">同時檢驗五構面 → 價值 → 滿意度 → 雙端效果（H2–H5），比較路徑係數並納入控制變項。</p></div>
+</div>
+<p class="muted" style="font-size:.88rem;margin-top:12px">論文第 79–81 頁</p>
+</section>
+
+<!-- 08 貢獻 -->
+<section id="contribution" style="padding-bottom:8px">
+<div class="sec-head reveal"><div class="sec-no">08</div>
+<div><h2>預期研究價值｜學術與實務的貢獻</h2><p>希望研究最終提供的，不只是觀眾喜不喜歡敬軍活動，而是讓球團與國軍更清楚：哪些體驗安排可能與活動效果有關。</p></div>
+</div>
+<div class="grid2 reveal">
+<div class="card"><span class="tag teal">學術研究價值</span>
+<ul class="tight" style="margin-top:16px">
+<li>聚焦較少被獨立討論的敬軍主題日</li>
+<li>將五構面體驗行銷與活動效果連結</li>
+<li>從球團單端評估延伸至球團／國軍雙端</li>
+</ul>
+<p class="muted" style="margin-top:14px">補充過去職棒主題日研究較少討論的敬軍情境，理解主題日不只是商業行銷活動，也可能是外部組織與民眾互動的場域。</p></div>
+<div class="card"><span class="tag">活動規劃價值</span>
+<ul class="tight" style="margin-top:16px">
+<li>辨識不同敬軍活動安排的體驗差異</li>
+<li>協助球團優化主題設計與觀眾互動</li>
+<li>提供國軍合作形式與溝通安排之參考</li>
+</ul>
+<p class="muted" style="margin-top:14px">例如若情感體驗對價值判斷較重要，活動設計除了增加表演規模，也可思考如何透過儀式或互動，讓觀眾真正感受到敬軍的意義；效果不如預期的構面，同樣可作為調整依據。</p></div>
+</div>
+</section>
+</main>
+
+<div class="closing">
+<svg class="camo" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#4a5d3a" d="M60 40c100-40 200 30 160 90S80 210 30 150-10 70 60 40Z"/>
+<path fill="#2f7f78" d="M1020 240c90-40 180 20 150 80s-140 70-180 10-40-70 30-90Z"/>
+</svg>
+<div class="wrap closing-in">
+<div class="ty">THANK YOU</div>
+<h2>敬請各位口試委員指教</h2>
+<p>杜芳玟｜國防大學政治作戰學院新聞系碩士班<br>指導教授：孫復威 副教授</p>
+</div>
+</div>
+<footer><div class="wrap">本頁內容整理自研究計畫口試簡報（中華民國 115 年 11 月 20 日），頁碼標示對應論文出處。</div></footer>
+
+<script>
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* progress + active nav */
+var prog=$("#progress");
+addEventListener("scroll",function(){
+var h=document.documentElement, max=h.scrollHeight-innerHeight;
+prog.style.width=(max>0? (h.scrollTop/max*100):0)+"%";
+},{passive:true});
+var navLinks=$$("nav.main a");
+var io=new IntersectionObserver(function(es){
+es.forEach(function(e){
+if(e.isIntersecting){
+navLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id)});
+}
+});
+},{rootMargin:"-30% 0px -60% 0px"});
+["summary","background","purpose","teams","theory","hypotheses","method","contribution"].forEach(function(id){
+var el=document.getElementById(id); if(el) io.observe(el);
+});
+var rio=new IntersectionObserver(function(es){
+es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add("in"); rio.unobserve(e.target);}});
+},{threshold:.08});
+$$(".reveal").forEach(function(el){rio.observe(el)});
+
+/* timeline */
+var TL=[
+{y:"1990",t:"中華職棒正式開打",b:"臺灣職棒逐步形成穩定的觀賽文化。早期大家進場看棒球，最主要的目的就是支持球隊、觀看比賽。",pos:4},
+{y:"2013",t:"主題日行銷成形",b:"Lamigo 桃猿推動大型主題日，球團開始把原本一場例行賽，包裝成具有特色的活動，創造更多進場理由。",pos:36},
+{y:"2014",t:"敬軍活動深化",b:"Lamigo 桃猿與國防部合作「Nice Play 向英雄致敬」，可視為現今阿迷趴的重要發展脈絡。",pos:64},
+{y:"2024–26",t:"六隊合作形式多元",b:"正式主題日、賽前儀式與贈票並存——各球團都曾有敬軍相關合作，但實際活動安排差異很大。",pos:96}
+];
+var tlBtns=$("#tlBtns");
+TL.forEach(function(d,i){
+var b=document.createElement("button"); b.className="pill"; b.textContent=d.y;
+b.setAttribute("aria-pressed", i===0?"true":"false");
+b.addEventListener("click",function(){selectTL(i)});
+tlBtns.appendChild(b);
+});
+function selectTL(i){
+$$("button",tlBtns).forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});
+$("#tlYear").textContent=TL[i].y; $("#tlTitle").textContent=TL[i].t;
+$("#tlBody").textContent=TL[i].b; $("#tlDot").style.left=TL[i].pos+"%";
+}
+selectTL(0);
+
+/* teams */
+var TEAMS=[
+{name:"樂天桃猿",theme:"阿迷趴",years:"2024、2025、2026",type:"formal",
+items:["主題視覺／迷彩球衣","戰鼓儀隊","戰機飛越","互動","贈票"],
+desc:"屬於比較完整的正式主題日。透過迷彩主視覺、主題球衣、戰鼓及儀隊表演，甚至戰機飛越等安排，讓觀眾從進場到活動進行的過程中，都有機會接觸不同的國軍元素。"},
+{name:"台鋼雄鷹",theme:"鷹勇戰士",years:"2024、2025；2026 原訂延賽",type:"formal",
+items:["迷彩主題","球衣周邊","開球","軍樂儀隊","互動","贈票"],
+desc:"屬於比較完整的正式主題日。結合主題球衣、軍樂儀隊、國軍開球，以及場外互動體驗來呈現敬軍主題。"},
+{name:"統一 7-ELEVEN 獅",theme:"無固定主題",years:"2024–2026",type:"ceremony",
+items:["軍樂","展旗","國歌","開球","贈票等安排"],
+desc:"偏向透過賽前儀式或軍人贈票進行合作：軍樂、展旗、國歌、開球、贈票等安排。"},
+{name:"中信兄弟",theme:"無固定主題",years:"2024–2026",type:"ceremony",
+items:["國歌領唱","贈票等安排"],
+desc:"偏向透過賽前儀式或軍人贈票進行合作：國歌領唱及贈票等安排。"},
+{name:"富邦悍將",theme:"無固定主題",years:"2024–2026",type:"ceremony",
+items:["國旗展護","國歌","開球","贈票等安排"],
+desc:"偏向透過賽前儀式或軍人贈票進行合作：國旗展護、國歌、開球、贈票等安排。"},
+{name:"味全龍",theme:"無固定主題",years:"2024–2026",type:"ceremony",
+items:["主要為軍人贈票"],
+desc:"主要為軍人贈票。觀眾透過贈票進場，感受到的可能是受到禮遇，與完整主題日的視覺、表演及互動刺激不同。"}
+];
+var teamGrid=$("#teamGrid"), selectedTeam=0, teamFilter="all";
+function renderTeams(){
+teamGrid.innerHTML="";
+var shown=0;
+TEAMS.forEach(function(t,i){
+if(teamFilter!=="all" && t.type!==teamFilter) return;
+shown++;
+var b=document.createElement("button"); b.className="team";
+b.setAttribute("aria-pressed", i===selectedTeam?"true":"false");
+b.innerHTML='<span class="tag '+(t.type==="formal"?"amber":"teal")+'">'+(t.type==="formal"?"正式主題日":"非主題日合作")+'</span>'
++"<h3>"+t.name+"</h3>"
++'<div class="theme">'+t.theme+'</div><div class="years">'+t.years+"</div>"
++"<ul>"+t.items.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
+b.addEventListener("click",function(){selectedTeam=i; renderTeams();});
+teamGrid.appendChild(b);
+});
+$("#teamCount").textContent="顯示 "+shown+" 隊";
+var t=TEAMS[selectedTeam];
+$("#teamDetail").innerHTML="<div><span class='tag amber'>"+(t.type==="formal"?"正式主題日":"非主題日合作")+"</span>"
++"<h3 style='margin-top:12px'>"+t.name+"｜"+t.theme+"</h3><p>研究期間："+t.years+"</p></div>"
++"<div><p style='margin:0'>"+t.desc+"</p><p style='margin:12px 0 0'>活動形式（綜整）："+t.items.join("、")+"</p></div>";
+}
+$$("[data-filter]").forEach(function(b){
+b.addEventListener("click",function(){
+teamFilter=b.getAttribute("data-filter");
+$$("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+var first=TEAMS.findIndex(function(t){return teamFilter==="all"||t.type===teamFilter});
+if(first>=0) selectedTeam=first;
+renderTeams();
+});
+});
+renderTeams();
+
+/* Schmitt tabs */
+var SEM=[
+{zh:"感官",en:"SENSE",desc:"透過視覺、聽覺等感官體驗吸引消費者注意並形成印象——例如看到迷彩球衣、聽到軍樂，或者看到戰機飛越球場，都是視覺或聽覺帶來的直接刺激。",
+chips:["主視覺","迷彩球衣","軍樂","軍機衝場"]},
+{zh:"情感",en:"FEEL",desc:"透過活動氛圍、情緒共鳴以及連結產生影響——例如觀眾看到官兵進場時，可能產生感動、振奮或敬意。",
+chips:["現場播報","國軍代表開球","賽前致敬儀式","國歌領唱","感動・振奮・敬意"]},
+{zh:"思考",en:"THINK",desc:"透過創意、驚喜或是意義性的設計，引發消費者思考或理解。多數進場球迷並非軍職，球團透過主題日敘事與社群宣傳（如一日特戰體驗影片），讓原本不熟悉國軍的觀眾開始想了解官兵的工作。",
+chips:["敬軍主題日敘事","社群宣傳","了解官兵工作"]},
+{zh:"行動",en:"ACT",desc:"消費者實際參與以及互動後的體驗感知——包括場外互動攤位、裝備體驗、拍照打卡、國軍人員應援任務等等。",
+chips:["場外互動攤位","裝備體驗","拍照打卡","國軍人員應援任務"]},
+{zh:"關聯",en:"RELATE",desc:"球迷與球團、球迷與國軍之間的連結：在個人經驗的延伸下是否產生認同——觀眾是否感受到自己不只是單獨看球，而是與現場球迷、球團以及國軍官兵，共同參與了一場有意義的活動。",
+chips:["球團・球迷・國軍的共同連結","共同參與感","群體認同"]}
+];
+var semTabs=$("#semTabs");
+SEM.forEach(function(d,i){
+var b=document.createElement("button"); b.className="tab"; b.setAttribute("role","tab");
+b.id="sem-tab-"+i; b.setAttribute("aria-selected",i===0?"true":"false");
+b.textContent="0"+(i+1)+" "+d.zh+" "+d.en;
+b.addEventListener("click",function(){selectSEM(i)});
+b.addEventListener("keydown",function(e){
+if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+var n=(i+(e.key==="ArrowRight"?1:-1)+SEM.length)%SEM.length;
+selectSEM(n); $("#sem-tab-"+n).focus();
+}
+});
+semTabs.appendChild(b);
+});
+function selectSEM(i){
+$$(".tab",semTabs).forEach(function(b,j){b.setAttribute("aria-selected",j===i?"true":"false")});
+var d=SEM[i], panel=$("#semPanel");
+panel.setAttribute("aria-labelledby","sem-tab-"+i);
+panel.innerHTML='<div class="big-en">'+d.en+' <span style="color:var(--ink)">'+d.zh+"體驗</span></div>"
++'<p class="muted" style="margin-top:14px;max-width:52em">'+d.desc+"</p>"
++'<div class="chips">'+d.chips.map(function(c){return "<span>"+c+"</span>"}).join("")+"</div>";
+}
+selectSEM(0);
+
+/* framework */
+var FW_MAIN=[
+{t:"不同球團敬軍活動安排",s:"比較基礎",d:"以不同球團的敬軍活動安排作為比較基礎，了解觀眾在五種體驗感受上是否具有差異（H1）。正式主題日與非主題日合作的包裝、展演及互動程度不同。"},
+{t:"體驗行銷五構面",s:"感官／情感／思考／行動／關聯",d:"檢驗五種體驗如何影響整體體驗價值（H2），並比較各構面的影響程度——預期感官、情感的影響較高。"},
+{t:"整體體驗價值",s:"「值不值得」",d:"觀眾認為活動具有價值之後，是否會進一步提高活動滿意度（H3）。價值不只是票價，而是活動品質、參與意義與整體經驗是否值得。"},
+{t:"活動滿意度",s:"「滿不滿意」",d:"滿意度再連結到兩種活動效果：球團端（H4）與國軍端（H5）。"}
+];
+var FW_SPLIT=[
+{t:"球團端活動效果",s:"活動好感｜再參與／推薦｜周邊商品購買意願",cls:"team-end",
+d:"球團端包含活動好感、再次參與與推薦，以及周邊商品購買意願——活動效果不應只停留在當天，能不能讓觀眾再次進場、向親友分享，也是值得評估的面向（H4）。"},
+{t:"國軍端活動效果",s:"參與合適性｜正面觀感｜未來合作支持意願",cls:"mil-end",
+d:"國軍端包含國軍參與的合適性、正面觀感，以及未來合作支持意願——補足過去職棒研究較少從合作單位角度評估活動效果的不足（H5）。"}
+];
+var fwSel="main-0";
+function renderFW(){
+var main=$("#fwMain"); main.innerHTML="";
+FW_MAIN.forEach(function(n,i){
+if(i>0){var a=document.createElement("span");a.className="arrow";a.setAttribute("aria-hidden","true");a.textContent="→";main.appendChild(a);}
+var b=document.createElement("button"); b.className="node";
+b.setAttribute("aria-pressed",fwSel==="main-"+i?"true":"false");
+b.innerHTML=n.t+"<small>"+n.s+"</small>";
+b.addEventListener("click",function(){fwSel="main-"+i;renderFW();});
+main.appendChild(b);
+});
+var split=$("#fwSplit"); split.innerHTML="";
+FW_SPLIT.forEach(function(n,i){
+var b=document.createElement("button"); b.className="node "+n.cls;
+b.setAttribute("aria-pressed",fwSel==="split-"+i?"true":"false");
+b.innerHTML="↳ "+n.t+"<small>"+n.s+"</small>";
+b.addEventListener("click",function(){fwSel="split-"+i;renderFW();});
+split.appendChild(b);
+});
+var parts=fwSel.split("-"), node=(parts[0]==="main"?FW_MAIN:FW_SPLIT)[+parts[1]];
+$("#fwDetail").innerHTML="<h3>"+node.t+"</h3><p class='muted' style='margin:0'>"+node.d+"</p>";
+}
+renderFW();
+
+/* hypotheses accordion */
+var HYP=[
+{h:"H1",t:"不同球團安排下，五項體驗行銷感受具有顯著差異。",
+d:"檢驗重點：以 ANOVA 依主要評價場次的主辦球團分組，比較感官、情感等五項體驗分數是否顯著不同；若有差異，再做適當的事後比較，確認差異出現在哪些球團之間。"},
+{h:"H2",t:"五項體驗皆正向影響整體體驗價值；感官、情感的影響程度預期較高。",
+d:"檢驗重點：除了檢驗五條路徑是否顯著，也要比較係數，判斷感官、情感是否真的比其他構面影響更大。此預期參考許紋豪（2017）、謝奇任與李奕縈（2009）等國軍體驗活動相關研究，但過去研究未直接驗證敬軍主題日情境，仍需後續統計分析。"},
+{h:"H3",t:"整體體驗價值正向影響活動滿意度。",
+d:"檢驗重點：把「值不值得」與「滿不滿意」分開——觀眾覺得活動值得，不代表對所有安排都滿意；檢驗體驗價值是否能正向影響滿意度。"},
+{h:"H4",t:"活動滿意度正向影響球團端活動效果。",
+d:"檢驗重點：滿意度能否轉化為對球團的支持與行為意願——活動好感、再參與／推薦，以及周邊商品購買意願（測量的是購買意願，並非實際購買金額）。"},
+{h:"H5",t:"活動滿意度正向影響國軍端活動效果。",
+d:"檢驗重點：滿意度與國軍參與合適性、正面觀感、未來合作支持意願的關係。聚焦國軍參與職棒這類活動的評價，並非直接測量觀眾對國軍整體形象的改變。"}
+];
+var acc=$("#acc");
+HYP.forEach(function(d,i){
+var item=document.createElement("div"); item.className="acc-item"+(i===0?" open":"");
+item.innerHTML='<button class="acc-btn" aria-expanded="'+(i===0)+'"><span class="h">'+d.h+"</span><span>"+d.t+'</span><span class="chev" aria-hidden="true">'+(i===0?"−":"＋")+"</span></button>"
++'<div class="acc-body">'+d.d+"</div>";
+var btn=$(".acc-btn",item);
+btn.addEventListener("click",function(){
+var open=item.classList.toggle("open");
+btn.setAttribute("aria-expanded",open);
+$(".chev",item).textContent=open?"−":"＋";
+});
+acc.appendChild(item);
+});
+
+/* questionnaire steps */
+var STEPS=[
+{t:"確認資格",d:"先確認受訪者是否真的在 2024–2026 年間進場參與過敬軍活動。未實際進場者結束問卷——因為研究的是實際參與活動後的體驗。"},
+{t:"確認年度",d:"選擇曾經參與的年度：2024／2025／2026，可複選。"},
+{t:"確認球團",d:"依所選年度顯示對應球團。例如勾選 2024 年統一獅，系統就顯示對應年度的活動資訊，而不是其他年度或其他球團的內容。"},
+{t:"確認活動",d:"對應主題、儀式或贈票內容。例如選擇樂天桃猿，可透過對應的活動紀錄，確認參與的是否為阿迷趴，以及當天有哪些敬軍相關安排。"},
+{t:"確認場次",d:"填答實際參與總場次。受訪者可能參加過不只一場，先記錄總場次。"},
+{t:"選定一場",d:"請受訪者選出印象最深刻的一場。後續所有量表——體驗行銷、體驗價值、滿意度、球團與國軍活動效果——都針對同一場活動回答。"}
+];
+var stepIdx=0, stepBtns=$("#stepBtns");
+STEPS.forEach(function(s,i){
+var b=document.createElement("button"); b.className="step-btn";
+b.innerHTML="<b>0"+(i+1)+"</b>"+s.t;
+b.setAttribute("aria-pressed",i===0?"true":"false");
+b.addEventListener("click",function(){selectStep(i)});
+stepBtns.appendChild(b);
+});
+function selectStep(i){
+stepIdx=Math.max(0,Math.min(STEPS.length-1,i));
+$$(".step-btn",stepBtns).forEach(function(b,j){b.setAttribute("aria-pressed",j===stepIdx?"true":"false")});
+$("#stepPanel").innerHTML="<span class='tag teal'>步驟 0"+(stepIdx+1)+" / 06</span><h3 style='margin-top:12px'>"+STEPS[stepIdx].t+"</h3><p class='muted' style='margin:0'>"+STEPS[stepIdx].d+"</p>";
+$("#stepPrev").disabled=stepIdx===0;
+$("#stepNext").disabled=stepIdx===STEPS.length-1;
+}
+$("#stepPrev").addEventListener("click",function(){selectStep(stepIdx-1)});
+$("#stepNext").addEventListener("click",function(){selectStep(stepIdx+1)});
+selectStep(0);
+
+/* scale browser */
+var SCALES=[
+{name:"感官體驗",cnt:"4 題",note:"測量觀眾是否真的感受到具有辨識度的敬軍氛圍，而非活動有沒有安排這些內容。",
+items:["該場敬軍活動中的國軍相關儀式或表演（如國歌領唱、樂儀隊表演、軍機衝場或開球），讓我留下深刻的印象。",
+"該場敬軍活動的主題設計（如迷彩球衣、主題圖像或球場布置），讓我能明顯感受到這活動與國軍有關。"]},
+{name:"情感體驗",cnt:"4 題",note:"同樣一場表演，有人只是覺得精彩，有人卻產生情緒上的共鳴——這兩種感受並不相同。",
+items:["該場敬軍活動的儀式或表演，讓我產生感動、振奮等正向情緒。",
+"該場敬軍活動的內容讓我產生情緒上的共鳴。"]},
+{name:"思考體驗",cnt:"4 題",note:"活動除了娛樂效果之外，有沒有引發觀眾進一步了解國軍的興趣。",
+items:["該場敬軍活動讓我有機會了解國軍官兵的工作或任務內容。",
+"該場敬軍活動的內容會引起我想進一步了解國軍的好奇心。"]},
+{name:"行動體驗",cnt:"4 題",note:"觀眾是否主動關注現場敬軍儀式，或願意配合活動進行致敬、應援及其他互動。",
+items:["該場敬軍活動讓我願意配合現場安排，參與敬軍相關的應援、致敬或互動。",
+"因為該場敬軍活動的好印象，提高我參與之後每年敬軍主題活動的意願。"]},
+{name:"關聯體驗",cnt:"4 題",note:"觀眾是否感受到這是球團、球迷跟國軍共同參與的活動，而不只是自己單純進場看球。",
+items:["該場敬軍活動讓我感受到敬軍不只是個人的觀賽經驗，也是現場觀眾共同參與的活動。",
+"該場敬軍活動讓我感受到棒球賽事可以成為不同群體交流的媒介。"]},
+{name:"整體體驗價值",cnt:"6 題",note:"參考 Mathwick 等人（2001）概念修訂。價值不只是票價，而是活動品質、參與意義，以及整體經驗是否值得。",
+items:["該場敬軍活動的內容豐富，讓這次進場觀賽很划算。",
+"花時間參與該場敬軍活動是值得的。",
+"該場敬軍活動的安排提升了整個觀賽體驗的品質。",
+"該場敬軍活動帶來的體驗具有意義。",
+"相較於一般職棒賽事，該場敬軍活動增加了觀賽的附加價值。",
+"整體而言，該場敬軍活動帶來的體驗是有價值的。"]},
+{name:"活動滿意度",cnt:"4 題",note:"詢問觀眾對活動內容、整體安排是否滿意，以及活動表現有沒有符合原本的期待。",
+items:["我對該場敬軍活動所呈現的內容感到滿意。",
+"我對該場敬軍活動的整體安排感到滿意。",
+"該場敬軍活動的整體表現符合我原先的期待。",
+"整體而言，我對該場敬軍活動感到滿意。"]},
+{name:"球團端活動效果",cnt:"13 題",note:"三個面向：球團活動好感 4 題、再參與與推薦 5 題、周邊商品購買 4 題。測量的是購買意願，並非實際購買金額。",
+items:["該場敬軍活動讓我對主辦球團辦理主題活動的用心程度留下正面印象。",
+"透過該場敬軍活動，我對主辦球團規劃特色主題活動的能力產生正面評價。",
+"該場敬軍活動讓我對主辦球團舉辦類似活動產生更多好感，進而更喜歡這支球隊。",
+"該場敬軍活動讓我對主辦球團投入敬軍活動的做法抱持正面看法，希望球團能有更多合作。",
+"如果該球團未來再次舉辦敬軍主題日，我願意進場參與。",
+"如果該球團未來舉辦其他具有特色的主題日活動，我願意考慮進場參與。",
+"我願意向親友推薦一起參加該球團舉辦的敬軍主題日或相關敬軍活動。",
+"如果有人詢問相關活動，我願意向他人分享該球團敬軍活動的參與經驗。",
+"我願意鼓勵對棒球或敬軍活動有興趣的人來參與該球團未來的相關活動。",
+"如果該球團推出敬軍主題限定商品，我會考慮購買。",
+"即使我原本沒有購買周邊商品的計畫，該球團推出的敬軍主題商品仍可能引起我的購買興趣。",
+"如果敬軍主題商品的價格在我可以接受的範圍內，我願意實際購買。",
+"相較於一般球團商品，我願意優先考慮購買具有敬軍主題特色的商品。"]},
+{name:"國軍端活動效果",cnt:"9 題",note:"三個構面各 3 題：參與合適性、正面觀感、未來合作支持意願。參考 Rayne 等人（2024）、Statz 等人（2023）修訂；聚焦國軍參與職棒活動的評價，非直接測量整體國軍形象改變。",
+items:["我認為國軍參與中華職棒敬軍主題活動，是一項合適的合作安排。",
+"我認為國軍相關元素融入在職棒賽事中，不會與原本的球場活動產生違和感。",
+"我認為透過職棒賽事舉辦敬軍活動，符合向國軍官兵表達感謝與尊重的活動目的。",
+"透過該場敬軍活動，我對國軍參與職棒賽事留下正面印象。",
+"該場敬軍活動讓我對國軍參與職棒賽事產生新的正面看法。",
+"該場敬軍活動讓我對國軍參與這類公共活動的方式產生較好的評價。",
+"我支持中華職棒球團未來持續與國軍合作辦理敬軍主題活動。",
+"我支持球團與國軍未來能規劃更多符合職棒賽事特色的敬軍活動內容。",
+"如果未來其他中華職棒球團也與國軍合作辦理敬軍活動，我同樣支持這類合作。"]},
+{name:"控制變項與基本資料",cnt:"9＋7 題",note:"避免把受訪者原本就有的正面印象，全部視為敬軍活動帶來的結果。",
+items:["如對球隊的歸屬感、球隊贏球時感到開心、平常關注球團消息、購買季票等。",
+"回想參與活動之前：是否認為國軍對國家安全很重要、平常是否關注國防議題、原本對國軍的印象。",
+"性別、年齡、教育程度、職業、收入、婚姻、子女。"]}
+];
+var scaleMenu=$("#scaleMenu"), scaleIdx=0;
+SCALES.forEach(function(s,i){
+var b=document.createElement("button");
+b.innerHTML="<span>"+s.name+"</span><span class='cnt'>"+s.cnt+"</span>";
+b.setAttribute("aria-pressed",i===0?"true":"false");
+b.addEventListener("click",function(){selectScale(i)});
+scaleMenu.appendChild(b);
+});
+function selectScale(i){
+scaleIdx=i;
+$$("button",scaleMenu).forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});
+var s=SCALES[i];
+var isRep=i<5;
+$("#scalePanel").innerHTML="<span class='tag amber'>"+s.cnt+"</span><h3 style='margin-top:12px;font-size:1.3rem'>"+s.name+"</h3>"
++"<p class='muted'>"+s.note+"</p>"
++(isRep?"<p style='font-weight:800;margin-bottom:4px'>代表題目（每構面 4 題，節錄 2 題）：</p>":"")
++"<ol class='scale-items'>"+s.items.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ol>"
++"<div class='likert' aria-label='李克特五點量表示意'><span>1 非常不同意</span><span>2 不同意</span><span>3 普通</span><span>4 同意</span><span>5 非常同意</span></div>";
+}
+selectScale(0);
+</script>
+</body>
+</html>
